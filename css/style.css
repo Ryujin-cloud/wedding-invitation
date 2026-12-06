@@ -1,12 +1,22 @@
 
-/* =================================
-   WEDDING INVITATION
-   LUXURY ELEGANT DESIGN
-================================= */
+/* ==========================================
+   CELESTIAL ROYAL WEDDING
+   LUXURY FANTASY EDITION
+========================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap');
 
-/* RESET */
+:root {
+    --midnight: #10152f;
+    --navy: #202951;
+    --purple: #7565a8;
+    --lavender: #c9b8e8;
+    --silver: #e8e9f5;
+    --gold: #d8bd87;
+    --white: #ffffff;
+    --text: #34314a;
+    --soft: #f5f0fb;
+}
 
 * {
     margin: 0;
@@ -14,168 +24,326 @@
     box-sizing: border-box;
 }
 
-:root {
-    --ivory: #f8f5ef;
-    --cream: #eee7dc;
-    --gold: #b99a63;
-    --dark-gold: #927344;
-    --text: #4b4237;
-    --white: #ffffff;
-}
-
 html {
     scroll-behavior: smooth;
 }
 
 body {
-    background: var(--ivory);
-    color: var(--text);
+    background: var(--midnight);
+    color: var(--silver);
     font-family: 'Poppins', sans-serif;
     font-weight: 300;
     overflow-x: hidden;
 }
 
-/* HERO COVER */
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+/* ==========================================
+   HERO / COVER
+========================================== */
 
 .hero {
     min-height: 100svh;
     width: 100%;
+    position: relative;
+
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    text-align: center;
+
     padding: 35px 22px;
+    text-align: center;
+    color: white;
+    overflow: hidden;
 
     background:
         linear-gradient(
-            rgba(32, 26, 20, 0.48),
-            rgba(32, 26, 20, 0.58)
+            to bottom,
+            rgba(12, 15, 43, 0.15),
+            rgba(12, 15, 43, 0.55),
+            rgba(12, 15, 43, 0.92)
         ),
-        url('../assets/images/cover.jpg');
+        url('../assets/images/Cover.jpg');
 
     background-position: center;
     background-size: cover;
     background-repeat: no-repeat;
-
-    color: var(--white);
 }
 
-/* TYPOGRAPHY */
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border: 1px solid rgba(216, 189, 135, 0.45);
+    pointer-events: none;
+}
+
+.hero::after {
+    content: "✦";
+    position: absolute;
+    top: 10%;
+    color: var(--gold);
+    font-size: 25px;
+    opacity: 0.8;
+}
 
 .subtitle {
-    font-size: 11px;
-    letter-spacing: 5px;
-    margin-bottom: 28px;
-    font-weight: 400;
+    font-size: 10px;
+    letter-spacing: 6px;
+    color: var(--lavender);
+    margin-bottom: 24px;
+    position: relative;
 }
 
 .couple-name {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(48px, 12vw, 76px);
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(43px, 11vw, 75px);
     font-weight: 500;
-    line-height: 1.1;
+    line-height: 1.2;
+    color: var(--white);
+    text-shadow: 0 3px 20px rgba(0,0,0,0.5);
 }
 
 .couple-name span {
-    color: #e5c995;
+    color: var(--gold);
     font-style: italic;
 }
 
 .date {
     font-size: 10px;
     letter-spacing: 5px;
-    margin-top: 25px;
-    margin-bottom: 35px;
+    color: var(--lavender);
+    margin: 25px 0 35px;
 }
 
-/* BUTTON */
+/* ==========================================
+   BUTTON
+========================================== */
 
 button {
-    border: 1px solid #d5bd91;
-    background: transparent;
-    color: white;
     padding: 14px 32px;
-    font-family: 'Poppins', sans-serif;
+    border: 1px solid var(--gold);
+    background: rgba(25, 30, 68, 0.65);
+    color: var(--white);
     font-size: 10px;
     letter-spacing: 2px;
-    cursor: pointer;
-    transition: 0.3s ease;
+    transition: 0.35s ease;
 }
 
 button:hover {
     background: var(--gold);
-    color: white;
+    color: var(--midnight);
+    box-shadow: 0 0 20px rgba(216, 189, 135, 0.3);
+    transform: translateY(-2px);
 }
 
-/* INVITATION CONTENT */
+/* ==========================================
+   MAIN CONTENT
+========================================== */
 
 .content {
     display: none;
-    max-width: 650px;
+    width: 100%;
+    max-width: 720px;
     margin: auto;
-    padding: 80px 25px;
+    padding: 75px 22px;
+
     text-align: center;
-    animation: fadeIn 1.2s ease;
+    color: var(--text);
+
+    background:
+        radial-gradient(
+            circle at top,
+            #ffffff 0%,
+            var(--soft) 55%,
+            #e9e1f4 100%
+        );
+
+    animation: reveal 1.2s ease;
 }
 
 .content h2 {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 34px;
-    font-weight: 500;
-    color: var(--dark-gold);
-    margin-bottom: 20px;
+    font-size: 36px;
+    font-weight: 600;
+    color: var(--purple);
+    margin-bottom: 22px;
 }
 
 .content p {
     font-size: 13px;
     line-height: 2;
-    margin-bottom: 30px;
+    margin-bottom: 25px;
 }
 
-/* COUNTDOWN */
+.content h2::after {
+    content: "✦";
+    display: block;
+    margin-top: 10px;
+    color: var(--gold);
+    font-size: 16px;
+}
+
+/* ==========================================
+   COUNTDOWN
+========================================== */
 
 #countdown {
     margin: 55px auto;
-    padding: 30px 15px;
-    background: var(--cream);
-    border: 1px solid #e0d4bf;
+    padding: 35px 12px;
+
+    background: linear-gradient(
+        135deg,
+        #202951,
+        #51477d
+    );
+
+    color: white;
+    border: 1px solid var(--gold);
+    box-shadow: 0 12px 30px rgba(32, 41, 81, 0.15);
 }
 
 #countdown p {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 22px;
-    color: var(--dark-gold);
+    font-size: 25px;
+    color: var(--gold);
 }
 
-/* GALLERY */
+.timer {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-top: 25px;
+}
+
+.timer div {
+    padding: 12px 3px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(216,189,135,0.35);
+}
+
+.timer strong {
+    display: block;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 29px;
+    color: white;
+}
+
+.timer span {
+    display: block;
+    font-size: 9px;
+    letter-spacing: 1px;
+    color: var(--lavender);
+}
+
+/* ==========================================
+   GALLERY
+========================================== */
 
 .gallery {
-    margin: 60px 0;
+    margin: 65px 0;
 }
 
 .gallery h2 {
-    margin-bottom: 25px;
+    margin-bottom: 30px;
 }
 
-/* EVENT */
+.gallery img {
+    width: 100%;
+    display: block;
+    border: 3px solid white;
+    box-shadow: 0 8px 25px rgba(32,41,81,0.15);
+    border-radius: 5px;
+    transition: 0.4s ease;
+}
+
+.gallery img:hover {
+    transform: scale(1.02);
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+/* ==========================================
+   WEDDING EVENT
+========================================== */
 
 .event {
-    background: #f0e9de;
-    padding: 40px 20px;
-    margin: 40px 0;
+    padding: 45px 20px;
+    margin: 45px 0;
+
+    background: linear-gradient(
+        145deg,
+        #e8e1f2,
+        #f8f5fc
+    );
+
+    border: 1px solid #c9b8e8;
+    box-shadow: 0 10px 25px rgba(32,41,81,0.08);
 }
 
-/* RSVP */
+.event h2 {
+    color: var(--navy);
+}
+
+.event button {
+    margin-top: 15px;
+    background: var(--navy);
+    color: white;
+}
+
+/* ==========================================
+   RSVP
+========================================== */
 
 .rsvp {
-    padding: 35px 15px;
-    margin: 40px 0;
+    padding: 40px 15px;
+    margin: 45px 0;
 }
 
-/* ANIMATION */
+.rsvp button {
+    background: var(--navy);
+    color: white;
+}
 
-@keyframes fadeIn {
+/* ==========================================
+   MUSIC BUTTON
+========================================== */
+
+.music-button {
+    position: fixed;
+    bottom: 22px;
+    right: 20px;
+
+    width: 48px;
+    height: 48px;
+    padding: 0;
+
+    border-radius: 50%;
+    background: var(--navy);
+    color: var(--gold);
+    border: 1px solid var(--gold);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    z-index: 1000;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+}
+
+/* ==========================================
+   ANIMATION
+========================================== */
+
+@keyframes reveal {
     from {
         opacity: 0;
         transform: translateY(25px);
@@ -187,29 +355,38 @@ button:hover {
     }
 }
 
-/* RESPONSIVE */
+/* ==========================================
+   RESPONSIVE
+========================================== */
 
 @media (max-width: 480px) {
 
     .hero {
-        padding: 25px 15px;
-    }
-
-    .subtitle {
-        font-size: 9px;
-        letter-spacing: 4px;
+        min-height: 100svh;
+        background-position: center;
     }
 
     .couple-name {
-        font-size: 52px;
+        font-size: 48px;
     }
 
     .content {
-        padding: 65px 20px;
+        padding: 60px 18px;
     }
 
     .content h2 {
-        font-size: 30px;
+        font-size: 31px;
     }
 
+    .timer {
+        gap: 5px;
+    }
+
+    .timer strong {
+        font-size: 24px;
+    }
+
+    .gallery-grid {
+        gap: 8px;
+    }
 }
