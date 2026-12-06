@@ -4,43 +4,58 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#f8f5ef">
+    <meta name="theme-color" content="#10152f">
 
-    <title>Wedding Invitation | A & B</title>
+    <title>Celestial Royal Wedding</title>
 
     <meta name="description"
-        content="The Wedding Invitation">
+        content="A beautiful celestial wedding invitation.">
 
     <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
 
-    <main id="app">
+    <!-- =========================
+         HERO / COVER
+    ========================== -->
 
-        <!-- COVER -->
-        <section class="hero" id="home">
+    <section class="hero" id="home">
+
+        <p class="subtitle">THE WEDDING OF</p>
+
+        <h1 class="couple-name">
+            Adam <span>&</span> Bella
+        </h1>
+
+        <p class="date">
+            20 JUNE 2027
+        </p>
+
+        <p class="subtitle">
+            A CELESTIAL LOVE STORY
+        </p>
+
+        <button id="openInvitation">
+            ✦ OPEN INVITATION ✦
+        </button>
+
+    </section>
+
+
+    <!-- =========================
+         MAIN INVITATION
+    ========================== -->
+
+    <main class="content" id="invitation">
+
+        <!-- OPENING -->
+
+        <section class="opening">
 
             <p class="subtitle">
-                THE WEDDING OF
+                YOU ARE INVITED
             </p>
-
-            <h1 class="couple-name">
-                Adam <span>&</span> Bella
-            </h1>
-
-            <p class="date">
-                SAVE THE DATE
-            </p>
-
-            <button id="openInvitation">
-                OPEN INVITATION
-            </button>
-
-        </section>
-
-        <!-- CONTENT -->
-        <section class="content" id="invitation">
 
             <h2>Assalamu'alaikum Wr. Wb.</h2>
 
@@ -50,29 +65,181 @@
                 dalam acara pernikahan kami.
             </p>
 
-            <h2>Adam & Bella</h2>
+            <h2>Haochen & Caier</h2>
+
+            <p>
+                Dua hati, satu perjalanan,
+                dan satu janji untuk selamanya.
+            </p>
+
+        </section>
+
+
+        <!-- COUNTDOWN -->
+
+        <section class="countdown-section">
+
+            <h2>Counting Our Days</h2>
+
+            <p>
+                Menuju hari bahagia kami
+            </p>
 
             <div id="countdown">
-                <p>Menuju hari bahagia kami</p>
-            </div>
-
-            <div class="gallery">
-                <h2>Our Gallery</h2>
-            </div>
-
-            <div class="event">
-                <h2>Wedding Event</h2>
-                <p>Tanggal dan lokasi akan diumumkan.</p>
-            </div>
-
-            <div class="rsvp">
-                <h2>RSVP</h2>
-                <p>Konfirmasi kehadiran Anda.</p>
+                <p>Loading countdown...</p>
             </div>
 
         </section>
 
+
+        <!-- GALLERY -->
+
+        <section class="gallery">
+
+            <p class="subtitle">OUR MEMORIES</p>
+
+            <h2>Celestial Gallery</h2>
+
+            <div class="gallery-grid">
+
+                <img
+                    src="assets/images/Cover.jpg"
+                    alt="Celestial wedding cover"
+                    loading="lazy"
+                >
+
+                <img
+                    src="assets/images/Photo-1.jpg"
+                    alt="Wedding memory one"
+                    loading="lazy"
+                >
+
+                <img
+                    src="assets/images/Photo-2.jpg"
+                    alt="Wedding memory two"
+                    loading="lazy"
+                >
+
+                <img
+                    src="assets/images/Photo-3.jpg"
+                    alt="Wedding memory three"
+                    loading="lazy"
+                >
+
+            </div>
+
+        </section>
+
+
+        <!-- WEDDING EVENT -->
+
+        <section class="event">
+
+            <p class="subtitle">SAVE THE DATE</p>
+
+            <h2>Wedding Ceremony</h2>
+
+            <p>
+                <strong>Akad Nikah</strong>
+            </p>
+
+            <p>
+                Minggu, 20 Juni 2027
+                <br>
+                08.00 WITA - Selesai
+            </p>
+
+            <p>
+                <strong>Resepsi Pernikahan</strong>
+            </p>
+
+            <p>
+                Minggu, 20 Juni 2027
+                <br>
+                11.00 WITA - Selesai
+            </p>
+
+            <p>
+                Nama Gedung / Tempat Acara
+                <br>
+                Alamat lengkap lokasi acara
+            </p>
+
+            <a
+                href="https://www.google.com/maps/search/?api=1&query=LOKASI_ACARA"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                <button type="button">
+                    VIEW LOCATION
+                </button>
+            </a>
+
+        </section>
+
+
+        <!-- RSVP -->
+
+        <section class="rsvp">
+
+            <p class="subtitle">YOUR PRESENCE MATTERS</p>
+
+            <h2>RSVP</h2>
+
+            <p>
+                Merupakan suatu kehormatan bagi kami
+                apabila Anda berkenan hadir.
+            </p>
+
+            <a
+                href="https://forms.gle/GANTI_DENGAN_LINK_FORM"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                <button type="button">
+                    CONFIRM ATTENDANCE
+                </button>
+            </a>
+
+        </section>
+
+
+        <!-- CLOSING -->
+
+        <section class="closing">
+
+            <h2>Thank You</h2>
+
+            <p>
+                Merupakan kebahagiaan bagi kami
+                atas doa dan kehadiran Anda.
+            </p>
+
+            <h2>Adam & Bella</h2>
+
+            <p>
+                With Love, Forever.
+            </p>
+
+        </section>
+
     </main>
+
+
+    <!-- MUSIC CONTROL -->
+
+    <button
+        id="musicButton"
+        class="music-button"
+        type="button"
+        aria-label="Play or pause music"
+        aria-pressed="false"
+    >
+        ♪
+    </button>
+
+
+    <!-- JAVASCRIPT -->
 
     <script src="js/script.js"></script>
 
