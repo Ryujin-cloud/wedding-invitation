@@ -1,0 +1,215 @@
+
+/* =================================
+   WEDDING INVITATION
+   LUXURY ELEGANT DESIGN
+================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap');
+
+/* RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --ivory: #f8f5ef;
+    --cream: #eee7dc;
+    --gold: #b99a63;
+    --dark-gold: #927344;
+    --text: #4b4237;
+    --white: #ffffff;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--ivory);
+    color: var(--text);
+    font-family: 'Poppins', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+}
+
+/* HERO COVER */
+
+.hero {
+    min-height: 100svh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 35px 22px;
+
+    background:
+        linear-gradient(
+            rgba(32, 26, 20, 0.48),
+            rgba(32, 26, 20, 0.58)
+        ),
+        url('../assets/images/cover.jpg');
+
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+
+    color: var(--white);
+}
+
+/* TYPOGRAPHY */
+
+.subtitle {
+    font-size: 11px;
+    letter-spacing: 5px;
+    margin-bottom: 28px;
+    font-weight: 400;
+}
+
+.couple-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(48px, 12vw, 76px);
+    font-weight: 500;
+    line-height: 1.1;
+}
+
+.couple-name span {
+    color: #e5c995;
+    font-style: italic;
+}
+
+.date {
+    font-size: 10px;
+    letter-spacing: 5px;
+    margin-top: 25px;
+    margin-bottom: 35px;
+}
+
+/* BUTTON */
+
+button {
+    border: 1px solid #d5bd91;
+    background: transparent;
+    color: white;
+    padding: 14px 32px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+button:hover {
+    background: var(--gold);
+    color: white;
+}
+
+/* INVITATION CONTENT */
+
+.content {
+    display: none;
+    max-width: 650px;
+    margin: auto;
+    padding: 80px 25px;
+    text-align: center;
+    animation: fadeIn 1.2s ease;
+}
+
+.content h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 34px;
+    font-weight: 500;
+    color: var(--dark-gold);
+    margin-bottom: 20px;
+}
+
+.content p {
+    font-size: 13px;
+    line-height: 2;
+    margin-bottom: 30px;
+}
+
+/* COUNTDOWN */
+
+#countdown {
+    margin: 55px auto;
+    padding: 30px 15px;
+    background: var(--cream);
+    border: 1px solid #e0d4bf;
+}
+
+#countdown p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    color: var(--dark-gold);
+}
+
+/* GALLERY */
+
+.gallery {
+    margin: 60px 0;
+}
+
+.gallery h2 {
+    margin-bottom: 25px;
+}
+
+/* EVENT */
+
+.event {
+    background: #f0e9de;
+    padding: 40px 20px;
+    margin: 40px 0;
+}
+
+/* RSVP */
+
+.rsvp {
+    padding: 35px 15px;
+    margin: 40px 0;
+}
+
+/* ANIMATION */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 480px) {
+
+    .hero {
+        padding: 25px 15px;
+    }
+
+    .subtitle {
+        font-size: 9px;
+        letter-spacing: 4px;
+    }
+
+    .couple-name {
+        font-size: 52px;
+    }
+
+    .content {
+        padding: 65px 20px;
+    }
+
+    .content h2 {
+        font-size: 30px;
+    }
+
+}
