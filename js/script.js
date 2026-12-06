@@ -1,51 +1,132 @@
 
-/* =================================
-   WEDDING INVITATION
-   JAVASCRIPT
-================================= */
+/* ==========================================
+   CELESTIAL ROYAL WEDDING
+   MAIN JAVASCRIPT
+========================================== */
 
-// 1. OPEN INVITATION
+// ELEMENTS
 
 const openButton = document.getElementById("openInvitation");
-
 const invitation = document.getElementById("invitation");
+const countdown = document.getElementById("countdown");
+const musicButton = document.getElementById("musicButton");
+
+
+// ==========================================
+// 1. WEDDING MUSIC
+// ==========================================
+
+const music = new Audio("assets/music/wedding.mp3");
+
+music.loop = true;
+music.preload = "none";
+
+let musicStarted = false;
+
+
+// MUSIC PLAY / PAUSE
+
+function toggleMusic() {
+
+    if (music.paused) {
+
+        music.play()
+            .then(() => {
+                musicButton.textContent = "Ⅱ";
+                musicButton.setAttribute("aria-pressed", "true");
+                musicStarted = true;
+            })
+            .catch(error => {
+                console.error("Music error:", error);
+                musicButton.textContent = "♪";
+            });
+
+    } else {
+
+        music.pause();
+
+        musicButton.textContent = "♪";
+        musicButton.setAttribute("aria-pressed", "false");
+    }
+}
+
+if (musicButton) {
+
+    musicButton.hidden = true;
+
+    musicButton.addEventListener("click", toggleMusic);
+}
+
+
+// ==========================================
+// 2. OPEN INVITATION
+// ==========================================
 
 if (openButton && invitation) {
+
     openButton.addEventListener("click", function () {
+
         invitation.style.display = "block";
 
         document.body.style.overflow = "auto";
 
+        openButton.disabled = true;
+        openButton.textContent = "WELCOME";
+
+        if (musicButton) {
+            musicButton.hidden = false;
+        }
+
         invitation.scrollIntoView({
-            behavior: "smooth"
+            behavior: "smooth",
+            block: "start"
         });
+
+        // Try starting music after user interaction
+
+        if (!musicStarted) {
+            music.play()
+                .then(() => {
+                    musicButton.textContent = "Ⅱ";
+                    musicButton.setAttribute("aria-pressed", "true");
+                    musicStarted = true;
+                })
+                .catch(() => {
+                    musicButton.textContent = "♪";
+                });
+        }
+
     });
+
 }
 
 
-// 2. WEDDING COUNTDOWN
+// ==========================================
+// 3. WEDDING COUNTDOWN
+// ==========================================
 
-// Ganti tanggal ini dengan tanggal
-// pernikahan yang sebenarnya.
+// DEMO DATE
+// Change when actual wedding details are available.
 
 const weddingDate = new Date(
-    "2027-06-20T08:00:00"
+    "2027-06-20T08:00:00+08:00"
 ).getTime();
+
 
 function updateCountdown() {
 
-    const countdown = document.getElementById("countdown");
-
     if (!countdown) return;
 
-    const now = new Date().getTime();
+    const now = Date.now();
 
     const distance = weddingDate - now;
 
     if (distance <= 0) {
+
         countdown.innerHTML = `
-            <p>Hari bahagia telah tiba!</p>
+            <p>Our Special Day Has Arrived!</p>
         `;
+
         return;
     }
 
@@ -54,23 +135,22 @@ function updateCountdown() {
     );
 
     const hours = Math.floor(
-        (distance % (1000 * 60 * 60 * 24))
-        / (1000 * 60 * 60)
+        (distance / (1000 * 60 * 60)) % 24
     );
 
     const minutes = Math.floor(
-        (distance % (1000 * 60 * 60))
-        / (1000 * 60)
+        (distance / (1000 * 60)) % 60
     );
 
     const seconds = Math.floor(
-        (distance % (1000 * 60)) / 1000
+        (distance / 1000) % 60
     );
 
     countdown.innerHTML = `
         <p>Counting Down To Our Wedding</p>
 
         <div class="timer">
+
             <div>
                 <strong>${days}</strong>
                 <span>Days</span>
@@ -90,45 +170,23 @@ function updateCountdown() {
                 <strong>${seconds}</strong>
                 <span>Seconds</span>
             </div>
+
         </div>
     `;
 }
+
+
+// INITIALIZE COUNTDOWN
 
 updateCountdown();
 
 setInterval(updateCountdown, 1000);
 
 
-// 3. BACKGROUND MUSIC
+// ==========================================
+// 4. CONSOLE INFORMATION
+// ==========================================
 
-const music = new Audio(
-    "assets/music/wedding.mp3"
+console.log(
+    "Celestial Royal Wedding website initialized."
 );
-
-music.loop = true;
-
-const musicButton = document.getElementById("musicButton");
-
-if (musicButton) {
-
-    musicButton.addEventListener("click", function () {
-
-        if (music.paused) {
-
-            music.play()
-                .then(() => {
-                    musicButton.textContent = "PAUSE MUSIC";
-                })
-                .catch(() => {
-                    musicButton.textContent = "PLAY MUSIC";
-                });
-
-        } else {
-
-            music.pause();
-
-            musicButton.textContent = "PLAY MUSIC";
-        }
-
-    });
-}
